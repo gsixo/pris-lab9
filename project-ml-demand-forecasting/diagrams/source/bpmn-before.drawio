@@ -1,0 +1,75 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="BPMN до внедрения" id="bpmn-before">
+    <mxGraphModel dx="1600" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="pool" value="Формирование заказа товаров (до ML-системы)" style="shape=swimlane;html=1;startSize=24;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1700" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_mgr" value="Менеджер магазина" style="shape=swimlane;html=1;horizontal=0;startSize=24;fontSize=12;fontStyle=1;fillColor=#FFF2CC;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="24" width="1700" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_cat" value="Категорийный менеджер" style="shape=swimlane;html=1;horizontal=0;startSize=24;fontSize=12;fontStyle=1;fillColor=#E1D5E7;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="204" width="1700" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_erp" value="ERP / POS" style="shape=swimlane;html=1;horizontal=0;startSize=24;fontSize=12;fontStyle=1;fillColor=#E1E1E1;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="324" width="1700" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_log" value="Логистика / Поставщик" style="shape=swimlane;html=1;horizontal=0;startSize=24;fontSize=12;fontStyle=1;fillColor=#D5E8D4;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="444" width="1700" height="132" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="start" value="Наступил день заказа" style="ellipse;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="60" y="70" width="70" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="t1" value="Просматривает остатки в ERP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="180" y="65" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="Оценивает спрос «на глаз»&#10;по памяти и прошлой неделе" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="370" y="65" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="Формирует заказ в Excel / ERP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="580" y="65" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value="Корректирует промо и ассортимент" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="580" y="240" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="t5" value="Хранит продажи и остатки" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1E1E1;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="180" y="360" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="t6" value="Получает заказ от магазина" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="800" y="480" width="150" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="Поставка / списания / OOS" style="ellipse;html=1;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=2;fontSize=11;" vertex="1" parent="pool">
+          <mxGeometry x="1100" y="470" width="80" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="Проблема: заказ на основе интуиции → частые ошибки (избыток / дефицит), потери от списаний и упущенной выручки." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="pool">
+          <mxGeometry x="60" y="520" width="380" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="pool" source="start" target="t1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="pool" source="t1" target="t2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="pool" source="t2" target="t3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="pool" source="t3" target="t6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="pool" source="t6" target="end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="остатки и продажи" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="pool" source="t5" target="t1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="промо / ассортимент" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="pool" source="t4" target="t3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

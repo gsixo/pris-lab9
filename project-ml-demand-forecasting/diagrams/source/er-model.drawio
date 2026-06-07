@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="ER-модель" id="er-model">
+    <mxGraphModel dx="1400" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="store_h" value="store" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="store_f" value="PK  store_id&#10;       name&#10;       format&#10;       region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="200" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sku_h" value="sku" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="200" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="sku_f" value="PK  sku_id&#10;       name&#10;       category_id&#10;       shelf_life_days&#10;       moq" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="348" width="200" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sales_h" value="daily_sales" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="340" y="120" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="sales_f" value="PK  store_id, sku_id, sale_date&#10;       qty&#10;       revenue" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="148" width="220" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inv_h" value="inventory_snapshot" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="340" y="320" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="inv_f" value="PK  store_id, sku_id, snapshot_date&#10;       on_hand_qty" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="348" width="220" height="62" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fc_h" value="forecast" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="100" width="240" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="fc_f" value="PK  forecast_id&#10;FK  store_id, sku_id&#10;FK  model_version_id&#10;       target_date&#10;       forecast_qty" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="128" width="240" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mv_h" value="model_version" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="960" y="40" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="mv_f" value="PK  version_id&#10;       trained_at&#10;       wape&#10;       artifact_uri" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="68" width="220" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rec_h" value="order_recommendation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="320" width="240" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="rec_f" value="PK  rec_id&#10;FK  store_id, sku_id&#10;FK  forecast_id&#10;       order_date&#10;       rec_qty&#10;       status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="348" width="240" height="102" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fb_h" value="manager_feedback" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="960" y="340" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="fb_f" value="PK  rec_id&#10;       final_qty&#10;       override_reason" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="368" width="220" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r1" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="store_f" target="sales_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="sku_f" target="sales_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="store_f" target="inv_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="sku_f" target="inv_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="store_f" target="fc_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="sku_f" target="fc_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="mv_f" target="fc_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r8" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="fc_f" target="rec_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r9" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="store_f" target="rec_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r10" style="endArrow=ERoneToMany;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="sku_f" target="rec_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r11" style="endArrow=ERmandOne;startArrow=ERmandOne;html=1;rounded=0;" edge="1" parent="1" source="rec_f" target="fb_f">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

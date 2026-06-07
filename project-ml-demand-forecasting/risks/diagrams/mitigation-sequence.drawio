@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Rollback sequence" id="mitigation-sequence">
+    <mxGraphModel dx="1200" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="mon" value="Monitoring" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="90" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="sre" value="On-call SRE" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="90" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="mr" value="Model Registry" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="100" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="mgr" value="Store Manager" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="100" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="alert: WAPE spike / pipeline fail" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="125" y="120" as="sourcePoint"/>
+            <mxPoint x="285" y="120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2" value="rollback model version" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="180" as="sourcePoint"/>
+            <mxPoint x="450" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3" value="notify: manual ordering today" style="html=1;verticalAlign=bottom;endArrow=block;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="240" as="sourcePoint"/>
+            <mxPoint x="610" y="240" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
